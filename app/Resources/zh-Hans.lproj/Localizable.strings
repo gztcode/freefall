@@ -321,6 +321,7 @@
 "Provider" = "服务商";
 "Local" = "本地";
 "Ollama on this Mac. No key, no cloud. Install Ollama and pull the model once; Freefall never downloads it for you." = "在这台 Mac 上运行 Ollama。无需密钥，不走云。安装 Ollama 并拉取一次模型；Freefall 不会替你下载。";
+"Magpie on this Mac (127.0.0.1:3425). No key to paste: the brain sends Magpie's own key, and the model name below picks what it routes to." = "使用这台 Mac 上的 Magpie（127.0.0.1:3425）。不需要粘贴密钥：大脑会发送 Magpie 自带的密钥，下面填的模型名决定它转发到哪个模型。";
 "Key saved, not verified" = "密钥已保存，未验证";
 "Key saved in Keychain" = "密钥已保存到钥匙串";
 "Replace key" = "替换密钥";
