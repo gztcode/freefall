@@ -63,6 +63,14 @@ const md = headingIds(
 function rewriteLinks(html) {
   return html
     .replace(/(src|href)="assets\//g, `$1="${RAW}/assets/`)
+    // <picture><source srcset="assets/..."> has one or more URLs in one attribute.
+    .replace(/(srcset|data-srcset)="([^"]*)"/g, (whole, attr, value) => {
+      const urls = value
+        .split(",")
+        .map((part) => part.replace(/^(\s*)assets\//, `$1${RAW}/assets/`))
+        .join(",");
+      return `${attr}="${urls}"`;
+    })
     .replace(/href="(README\.md)"/g, `href="${REPO_URL}"`)
     .replace(/href="README\.zh-CN\.md"/g, `href="${REPO_URL}"`)
     .replace(/href="(?!https?:|#|mailto:)([^"]+\.(?:md|toml|sh|py|swift|rs|json|yml|yaml))"/g, `href="${BLOB}/$1"`)
