@@ -32,9 +32,28 @@ Freefall 是一个适用于 macOS 的语音与屏幕智能体，支持任意模�
 
 ## 安装
 
-这是 [gztcode/freefall](https://github.com/gztcode/freefall)：在上游 [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) 的基础上加入了完整的简体中文界面。**本仓库不发布预编译包**，没有 DMG、MSI 或 AppImage，也不提供一行安装脚本；唯一受支持的安装方式是在你自己的 Mac 上从源码构建。版本历史见 [Releases](https://github.com/gztcode/freefall/releases)，那里只有源码包和更新说明。
+这是 [gztcode/freefall](https://github.com/gztcode/freefall)：在上游 [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) 的基础上加入了完整的简体中文界面。每个版本都提供打好包的 macOS DMG，见 [Releases](https://github.com/gztcode/freefall/releases)；Windows 和 Linux 不提供安装包。
 
-需要 Apple 芯片上的 macOS 14 或更高版本；Intel Mac 见[常见问题](#intel-mac)。Windows 和 Linux 的代码仍在仓库里，但本仓库不为它们构建安装包，需要时请参考上游仓库的说明。
+需要 Apple 芯片上的 macOS 14 或更高版本；Intel Mac 见[常见问题](#intel-mac)。
+
+### 下载 DMG（推荐）
+
+<p>
+  <a href="https://github.com/gztcode/freefall/releases/latest/download/Freefall-macOS.dmg"><img src="https://img.shields.io/badge/Download-Freefall%20for%20macOS-black?style=for-the-badge&logo=apple" alt="下载 Freefall for macOS（DMG）"></a>
+</p>
+
+DMG 里是应用和它自己的 Python 大脑：装完不需要 Python、命令行工具，也不用克隆仓库。同一个发布的 `SHA256SUMS` 写着校验值：
+
+```bash
+shasum -a 256 Freefall-macOS.dmg   # 与发布页 SHA256SUMS 里的那一行比较
+```
+
+应用没有 Apple Developer ID 签名，也没有公证，所以 macOS 会拦住第一次打开：
+
+1. 把 Freefall 拖到“应用程序”，打开一次，macOS 提示无法检查它。
+2. 打开“系统设置”>“隐私与安全性”，点击**仍要打开**（macOS 14 上也可以右键点击应用选择**打开**）。
+
+只需一次。
 
 ### 从源码构建
 

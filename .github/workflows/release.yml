@@ -208,10 +208,20 @@ jobs:
           else
             echo "::notice::no packaging/homebrew/freefall.rb or no DMG: no cask in this release"
           fi
-      - name: SBOM (SPDX, from the dependency graph)
+      - name: SBOM (SPDX, from the dependency graph, or a minimal one without it)
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api "repos/$GITHUB_REPOSITORY/dependency-graph/sbom" --jq .sbom > dist/freefall-sbom.spdx.json
+        # Forks often have no dependency graph, and then the API answers 404;
+        # a release still needs one file named freefall-sbom.spdx.json.
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/dependency-graph/sbom" --jq .sbom > dist/freefall-sbom.spdx.json 2>/dev/null; then
+            echo "SBOM: from the dependency graph"
+          else
+            echo "::warning::no dependency graph SBOM for this repository; writing a minimal SPDX file"
+            created="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            printf '{"spdxVersion":"SPDX-2.3","dataLicense":"CC0-1.0","SPDXID":"SPDXRef-DOCUMENT","name":"%s","documentNamespace":"https://github.com/%s/sbom/%s","creationInfo":{"created":"%s","creators":["Tool: freefall-release"]}}\n' \
+              "$GITHUB_REPOSITORY" "$GITHUB_REPOSITORY" "${{ github.run_id }}" "$created" > dist/freefall-sbom.spdx.json
+          fi
       - name: SHA256SUMS
         working-directory: dist
         run: |
