@@ -242,5 +242,5 @@ jobs:
               if [ -f "$notes" ]; then gh release edit "$TAG" --notes-file "$notes"; fi
               ;;
             none) gh release create "$TAG" dist/* --draft --verify-tag "${how[@]}" --title "Freefall $TAG" ;;
-            *) echo "::error::$TAG is already published; not uploading"; exit 1 ;;
+            *) echo "::notice::$TAG is already published; nothing to upload from this run"; exit 0 ;;
           esac

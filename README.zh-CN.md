@@ -32,7 +32,7 @@ Freefall 是一个适用于 macOS 的语音与屏幕智能体，支持任意模�
 
 ## 安装
 
-这是 [gztcode/freefall](https://github.com/gztcode/freefall)：在上游 [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) 的基础上加入了完整的简体中文界面。**本仓库不发布预编译包**，没有 DMG、MSI 或 AppImage，也不提供一行安装脚本；唯一受支持的安装方式是在你自己的 Mac 上从源码构建。
+这是 [gztcode/freefall](https://github.com/gztcode/freefall)：在上游 [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) 的基础上加入了完整的简体中文界面。**本仓库不发布预编译包**，没有 DMG、MSI 或 AppImage，也不提供一行安装脚本；唯一受支持的安装方式是在你自己的 Mac 上从源码构建。版本历史见 [Releases](https://github.com/gztcode/freefall/releases)，那里只有源码包和更新说明。
 
 需要 Apple 芯片上的 macOS 14 或更高版本；Intel Mac 见[常见问题](#intel-mac)。Windows 和 Linux 的代码仍在仓库里，但本仓库不为它们构建安装包，需要时请参考上游仓库的说明。
 
