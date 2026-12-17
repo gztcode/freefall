@@ -41,6 +41,15 @@ struct SettingsView: View {
     /// The app whose notes Remove is about to delete (asks first).
     @ViewState var removeNotesApp: String?
 
+    init(state: AppState, pane: Pane? = .general, height: CGFloat = 520) {
+        _state = ObservedObject(wrappedValue: state)
+        _pane = State(initialValue: pane)
+        self.height = height
+    }
+
+    /// Only screenshots make the window taller; the app uses 520.
+    var height: CGFloat = 520
+
     var body: some View {
         NavigationSplitView {
             List(Pane.allCases, selection: $pane) { p in
@@ -75,7 +84,7 @@ struct SettingsView: View {
             }
         }
         .tint(P.canopy)
-        .frame(width: 700, height: 520)
+        .frame(width: 700, height: height)
     }
 
     @ViewState var language = AppLanguage.current
@@ -162,7 +171,12 @@ struct SettingsView: View {
             }
             Stepper(value: $state.countdown, in: 1...10) {
                 VStack(alignment: .leading, spacing: 2) {
-                    HStack { Text("Countdown"); Spacer(); Text("\(state.countdown) s").font(T.mono.monospacedDigit()).foregroundStyle(P.ink2) }
+                    HStack {
+                        Text("Countdown")
+                        Spacer()
+                        Text(String(format: String(localized: "%lld s"), Int64(state.countdown)))
+                            .font(T.mono.monospacedDigit()).foregroundStyle(P.ink2)
+                    }
                     Text("How long a confirmation waits. If you don't choose Now, Freefall does not do it.").font(T.callout).foregroundStyle(P.ink2)
                 }
             }
@@ -305,14 +319,14 @@ struct SettingsView: View {
             memorySection
             appNotesSection
             Section(header: FormHeader("Permissions")) {
-                permissionRow("Screen Recording", CGPreflightScreenCaptureAccess()) {
+                permissionRow(String(localized: "Screen Recording"), CGPreflightScreenCaptureAccess()) {
                     PermissionsModel.open("Privacy_ScreenCapture")
                 }
-                permissionRow("Accessibility", AXIsProcessTrusted()) {
+                permissionRow(String(localized: "Accessibility"), AXIsProcessTrusted()) {
                     PermissionsModel.open("Privacy_Accessibility")
                 }
-                permissionRow("Microphone", mic.status == .authorized,
-                              button: mic.status == .notDetermined ? "Allow" : "Open") {
+                permissionRow(String(localized: "Microphone"), mic.status == .authorized,
+                              button: mic.status == .notDetermined ? String(localized: "Allow") : String(localized: "Open")) {
                     Task { await mic.resolve { PermissionsModel.open("Privacy_Microphone") } }
                 }
                 .disabled(mic.requesting)
@@ -403,7 +417,9 @@ struct SettingsView: View {
                     state.voiceLanguage = code
                     state.brainSettingsChanged()
                 })) {
-                    ForEach(BrainLaunch.Voice.languages, id: \.code) { Text($0.name).tag($0.code) }
+                    ForEach(BrainLaunch.Voice.languages, id: \.code) {
+                        Text(String(localized: String.LocalizationValue($0.name))).tag($0.code)
+                    }
                 }
                 Text("The language you speak. It goes to speech to text and tells the model how to read your request. Applies to the brain Freefall starts.")
                     .font(T.callout).foregroundStyle(P.ink2)
