@@ -39,7 +39,7 @@ jobs:
       - name: Render README.zh-CN.md into _site
         run: node docs/zh-site/build.mjs
       - name: Check the site has the page GitHub Pages will serve
-        run: test -s _site/index.html && test -s _site/404.html
+        run: test -s _site/index.html && test -s _site/404.html && test -d _site/assets
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b  # v4.0.0
         with:
           path: _site

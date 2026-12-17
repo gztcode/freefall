@@ -8,7 +8,7 @@
 //
 // FREEFALL_SITE_OUT overrides the output folder (tests, local previews).
 import MarkdownIt from "markdown-it";
-import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -21,7 +21,6 @@ const OUT = process.env.FREEFALL_SITE_OUT
 const REPO = "gztcode/freefall";
 const REPO_URL = `https://github.com/${REPO}`;
 const BLOB = `${REPO_URL}/blob/main`;
-const RAW = `https://raw.githubusercontent.com/${REPO}/main`;
 const WIKI = `${REPO_URL}/wiki`;
 const EN_README = `${REPO_URL}/blob/main/README.md`;
 
@@ -57,20 +56,12 @@ const md = headingIds(
   new MarkdownIt({ html: true, linkify: true, typographer: false, breaks: false }),
 );
 
-// Relative paths mean "a file in this repository" once the README becomes a
-// web page: images come from the raw host so they render without a clone,
-// documents and folders link to the GitHub blob view.
+// Relative file links mean "a file in this repository" once the README becomes
+// a web page, so documents link to the GitHub blob view. Images stay relative:
+// the build copies assets/ next to the page, which keeps them same-origin and
+// away from the raw host's rate limits.
 function rewriteLinks(html) {
   return html
-    .replace(/(src|href)="assets\//g, `$1="${RAW}/assets/`)
-    // <picture><source srcset="assets/..."> has one or more URLs in one attribute.
-    .replace(/(srcset|data-srcset)="([^"]*)"/g, (whole, attr, value) => {
-      const urls = value
-        .split(",")
-        .map((part) => part.replace(/^(\s*)assets\//, `$1${RAW}/assets/`))
-        .join(",");
-      return `${attr}="${urls}"`;
-    })
     .replace(/href="(README\.md)"/g, `href="${REPO_URL}"`)
     .replace(/href="README\.zh-CN\.md"/g, `href="${REPO_URL}"`)
     .replace(/href="(?!https?:|#|mailto:)([^"]+\.(?:md|toml|sh|py|swift|rs|json|yml|yaml))"/g, `href="${BLOB}/$1"`)
@@ -168,4 +159,5 @@ await mkdir(OUT, { recursive: true });
 await writeFile(join(OUT, "index.html"), page("Freefall 中文文档", body), "utf8");
 await writeFile(join(OUT, "404.html"), NOT_FOUND, "utf8");
 await copyFile(join(ROOT, "docs", "favicon.svg"), join(OUT, "favicon.svg"));
+await cp(join(ROOT, "assets"), join(OUT, "assets"), { recursive: true });
 console.log(`wrote ${join(OUT, "index.html")}`);
