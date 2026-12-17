@@ -7,7 +7,7 @@
 </h1>
 
 <p align="center">
-  <a href="https://github.com/walidboulanouar/freefall/actions/workflows/ci.yml"><img src="https://github.com/walidboulanouar/freefall/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/gztcode/freefall/actions/workflows/ci.yml"><img src="https://github.com/gztcode/freefall/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-black?logo=apple" alt="macOS 14 or later">
 </p>
@@ -19,6 +19,12 @@
 </p>
 
 <p align="center">
+  <a href="https://gztcode.github.io/freefall/">在线文档</a> ·
+  <a href="https://github.com/gztcode/freefall/wiki">Wiki</a> ·
+  <a href="https://github.com/gztcode/freefall">源码仓库</a>
+</p>
+
+<p align="center">
   <img src="assets/freefall-hook-talk-small.gif" alt="Freefall 正在工作：你说出想要什么，Freefall 小助手飞到屏幕上的正确位置并完成操作。" width="420">
 </p>
 
@@ -26,59 +32,46 @@ Freefall 是一个适用于 macOS 的语音与屏幕智能体，支持任意模�
 
 ## 安装
 
-需要 Apple 芯片上的 macOS 14 或更高版本；不支持 Intel Mac（[见下文](#intel-mac)）。Windows 和 Linux 处于预览阶段：Windows MSI（尚未签名）和 Linux AppImage 都在[发布页面](https://github.com/walidboulanouar/freefall/releases)。
+这是 [gztcode/freefall](https://github.com/gztcode/freefall)：在上游 [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) 的基础上加入了完整的简体中文界面。**本仓库不发布预编译包**，没有 DMG、MSI 或 AppImage，也不提供一行安装脚本；唯一受支持的安装方式是在你自己的 Mac 上从源码构建。
 
-<p>
-  <a href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg"><img src="https://img.shields.io/badge/Download-Freefall%20for%20macOS-black?style=for-the-badge&logo=apple" alt="下载 Freefall for macOS（DMG）"></a>
-</p>
+需要 Apple 芯片上的 macOS 14 或更高版本；Intel Mac 见[常见问题](#intel-mac)。Windows 和 Linux 的代码仍在仓库里，但本仓库不为它们构建安装包，需要时请参考上游仓库的说明。
 
-<p align="center">
-  <sub>特别感谢</sub><br>
-  <a href="https://looot.ai/?utm_source=freefall&utm_medium=readme&utm_campaign=sponsor&utm_content=readme-top">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/looot-banner-dark.png">
-      <source media="(prefers-color-scheme: light)" srcset="assets/sponsors/looot-banner-light.png">
-      <img src="assets/sponsors/looot-banner-light.png" width="640" alt="looot：给你的智能体一个钱包。4500+ API 任它使用。注册即送 $2。">
-    </picture>
-  </a><br>
-  <a href="https://github.com/loootai/looot">在 GitHub 上给 looot 点星</a>
-</p>
+### 从源码构建
 
-在终端中执行一行命令（安装前会校验 SHA-256，无需 sudo）：
+一次性准备：命令行工具（运行 `xcode-select --install`，不需要 Xcode），以及 Python 3.11+ 或 [uv](https://docs.astral.sh/uv/)：
 
 ```bash
-curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh
-```
-
-Homebrew 尚未发布。请使用上面的一行安装脚本或 DMG。
-
-从源码安装（需要命令行工具，运行 `xcode-select --install`，无需 Xcode，以及 Python 3.11+ 或 [uv](https://docs.astral.sh/uv/)）：
-
-```bash
-git clone https://github.com/walidboulanouar/freefall && cd freefall
+git clone https://github.com/gztcode/freefall && cd freefall
 make app                      # Python 大脑放入 .venv，并生成 Freefall.app，一条命令完成
 open app/build/Freefall.app
 ```
 
-**首次打开 DMG。** Freefall 尚未使用 Apple Developer ID 签名，因此 macOS 会阻止首次打开：
+`make app` 生成的应用没有 Apple Developer ID 签名，第一次打开会被 macOS 拦下：
 
-1. 把 Freefall 拖到“应用程序”并打开一次。macOS 会提示无法检查它。
-2. 打开“系统设置”>“隐私与安全性”，点击**仍要打开**（在 macOS 14 上也可以右键点击应用并选择**打开**）。
+1. 右键点击 `Freefall.app`，选择**打开**，再在弹窗里确认**打开**。
+2. 若仍被阻止，打开“系统设置”>“隐私与安全性”，在底部点击**仍要打开**（macOS 14）。
 
-只需一次。一行安装脚本会跳过这一步：它会先对照发布版本的 `SHA256SUMS` 校验下载内容，然后才清除 Freefall.app 的隔离标记。
+只需一次，之后重新运行 `make app` 不会重复。不需要把应用拖进“应用程序”：直接运行 `app/build/Freefall.app` 即可，想放到 `~/Applications` 也可以。
 
 应用会启动自己的大脑。初始设置会请求三项权限，让你选择模型并粘贴密钥（保存在登录钥匙串中），明确告诉你它会发送什么、发送给谁（见[离开你电脑的内容](#what-leaves-your-computer)），然后运行一次**试运行**：Freefall 在你真实的屏幕上规划步骤并显示它将在哪里操作，但不点击任何东西。还没有密钥？选择 **Demo**，一个无需密钥、无需网络的脚本模型。
 
-想从命令行体验同样的演示，运行 `freefall run --provider fake:demo --decider local --text hi`。如果演示通常的点击位置落在截图之外，它会改用中心点。
+### 配置
 
-仅终端，不用应用：
+- **应用内设置**：模型、语音、隐私都在设置窗口里，中文界面随系统语言切换。密钥保存在登录钥匙串（service `ai.freefall.app`），不会写进任何文件或日志。
+- **配置文件（可选）**：`~/.config/freefall/config.toml`，用来设默认模型、`data_dir`、语音语言等。当前目录下的 `freefall.toml` 也会被读取，但出于安全考虑不能改服务商、语音、密钥来源与安全设置。命令行标志和 `FREEFALL_*` 环境变量优先于文件。
+- **运行数据**：默认在 `~/.freefall/`，每次操作的时间线在 `runs/`，单应用说明在 `app-notes.json`。
+- **自检**：`freefall doctor` 用简单的话说明权限、密钥和缺失项；`freefall doctor --ping` 会用真实请求测试服务商连通性，可能产生费用。只测一个模型时用 `freefall doctor --ping --ping-spec gemini:YOUR_MODEL_ID`；一次 ping 在 20 个 token 内没有返回文本，则无法判断模型是否可访问，会显示为检查失败。
+
+只想要命令、不构建应用时，用 `make brain-only` 把 `freefall` 装进 `.venv`，然后：
 
 ```bash
 make demo                     # 脚本化试运行，无需密钥
 make doctor                   # 用简单的话说明缺什么、怎么修
 ```
 
-要测试服务商访问，运行 `freefall doctor --ping`。这会用密钥向每个受支持的服务商发送一条简短文本请求，可能产生费用。它会为你配置的模型使用对应的文本服务商，其他则使用默认值。只测试一个模型时，使用 `freefall doctor --ping --ping-spec gemini:YOUR_MODEL_ID`。若一次 ping 在 20 个 token 内没有返回文本，则无法判断模型是否可访问，会显示为检查失败。
+想从命令行体验同样的演示，运行 `freefall run --provider fake:demo --decider local --text hi`。如果演示通常的点击位置落在截图之外，它会改用中心点。
+
+想自己打包 DMG 或发布成品包，见仓库里的 `scripts/build_dmg.sh` 和 `.github/workflows/release.yml`：打标签前只会生成草稿发布，由维护者检查后再发布。
 
 ## 工作原理
 
@@ -488,9 +481,9 @@ Freefall 替你操作、不挡你的路，而且你随时可以停止它：
 
 **应用说找不到它的大脑。** 在 Freefall 文件夹中运行 `make app`（它会记录大脑所在位置），然后点击重试。`make doctor` 会说明其他缺失的内容。
 
-**Windows 或 Linux？** 预览中。Freefall 运行在 macOS 14 或更高版本，v0.2.0 增加了 Windows 预览（MSI 安装程序，尚未签名）和 Linux 预览（适用于 X11 和 Wayland 的 AppImage），都在[发布页面](https://github.com/walidboulanouar/freefall/releases)。两者仍需在真实机器上进一步测试，因此可能会有粗糙之处，请报告你的发现。
+**Windows 或 Linux？** 本仓库只覆盖 macOS：代码在这里，但既不构建也不发布 MSI 或 AppImage。需要这些平台时，请按上游 [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) 的说明自行构建，并注意上游版本不含中文界面。
 
-<a id="intel-mac"></a>**Intel Mac？** v0.2.0 不支持，也未测试。`Freefall-macOS.dmg` 仅为 Apple 芯片构建。源码安装（`make app`）会停在 `cryptography` 包：自版本 49 起，它不再为 Intel Mac 提供现成 wheel，因此 pip 会自行构建，这需要 Rust 工具链和 OpenSSL 3（macOS 只有 LibreSSL）。Freefall 不会固定到较旧的 `cryptography`，因为那些版本有已知安全公告。若仍想尝试，风险自负：使用 [rustup](https://rustup.rs) 安装 Rust，并安装 OpenSSL 3（例如 Homebrew 的 `openssl@3` formula），然后运行 `export OPENSSL_DIR="$(brew --prefix openssl@3)"` 和 `make app`（详情见 [cryptography 安装文档](https://cryptography.io/en/latest/installation/#building-cryptography-on-macos)）。其他部分在 Intel Mac 上仍可能无法工作。
+<a id="intel-mac"></a>**Intel Mac？** 不支持，也未测试：本仓库只构建 Apple 芯片版本。源码安装（`make app`）会停在 `cryptography` 包：自版本 49 起，它不再为 Intel Mac 提供现成 wheel，因此 pip 会自行构建，这需要 Rust 工具链和 OpenSSL 3（macOS 只有 LibreSSL）。Freefall 不会固定到较旧的 `cryptography`，因为那些版本有已知安全公告。若仍想尝试，风险自负：使用 [rustup](https://rustup.rs) 安装 Rust，并安装 OpenSSL 3（例如 Homebrew 的 `openssl@3` formula），然后运行 `export OPENSSL_DIR="$(brew --prefix openssl@3)"` 和 `make app`（详情见 [cryptography 安装文档](https://cryptography.io/en/latest/installation/#building-cryptography-on-macos)）。其他部分在 Intel Mac 上仍可能无法工作。
 
 ## 路线图
 
