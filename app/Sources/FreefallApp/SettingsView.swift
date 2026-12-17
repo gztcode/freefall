@@ -7,6 +7,18 @@ struct SettingsView: View {
     enum Pane: String, CaseIterable, Identifiable {
         case general = "General", voice = "Voice", models = "Models", safety = "Safety", shortcuts = "Shortcuts", privacy = "Privacy", about = "About"
         var id: String { rawValue }
+        /// The sidebar label and page title, in the interface's language.
+        var title: String {
+            switch self {
+            case .general: return String(localized: "General")
+            case .voice: return String(localized: "Voice")
+            case .models: return String(localized: "Models")
+            case .safety: return String(localized: "Safety")
+            case .shortcuts: return String(localized: "Shortcuts")
+            case .privacy: return String(localized: "Privacy")
+            case .about: return String(localized: "About")
+            }
+        }
         var icon: (String, Color) {
             switch self {
             case .general: return ("gearshape.fill", .gray)
@@ -33,7 +45,7 @@ struct SettingsView: View {
         NavigationSplitView {
             List(Pane.allCases, selection: $pane) { p in
                 Label {
-                    Text(p.rawValue).font(T.body)
+                    Text(p.title).font(T.body)
                 } icon: {
                     Image(systemName: p.icon.0).font(.system(size: 10, weight: .semibold)).foregroundStyle(.white)
                         .frame(width: 20, height: 20)
@@ -57,7 +69,7 @@ struct SettingsView: View {
             .formStyle(.grouped)
             .toggleStyle(CanopySwitch())
             .safeAreaInset(edge: .top, spacing: 0) {
-                Text((pane ?? .general).rawValue).font(T.title).foregroundStyle(P.ink)
+                Text((pane ?? .general).title).font(T.title).foregroundStyle(P.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 20).padding(.top, 14)
             }
@@ -66,8 +78,28 @@ struct SettingsView: View {
         .frame(width: 700, height: 520)
     }
 
+    @ViewState var language = AppLanguage.current
+    @ViewState var relaunchNeeded = AppLanguage.needsRelaunch
+
     var general: some View {
         Form {
+            Section(header: FormHeader("Language")) {
+                LabeledContent("Interface") {
+                    HStack(spacing: 8) {
+                        Picker("", selection: $language) {
+                            ForEach(AppLanguage.allCases) { l in Text(l.title).tag(l) }
+                        }
+                        .labelsHidden().frame(width: 150)
+                        .onChange(of: language) { _, picked in
+                            AppLanguage.apply(picked)
+                            relaunchNeeded = AppLanguage.needsRelaunch
+                        }
+                        if relaunchNeeded { Button("Relaunch Freefall") { AppLanguage.relaunch() } }
+                    }
+                }
+                Text("Follows the Mac's own language, or pick one. A change applies after Freefall restarts.")
+                    .font(T.callout).foregroundStyle(P.ink2)
+            }
             Section(header: FormHeader("Behaviour")) {
                 LabeledContent("Input mode") {
                     ModeSegments(mode: $state.mode, driveAllowed: state.driveConsent).frame(width: 320)
@@ -146,7 +178,8 @@ struct SettingsView: View {
                     ForEach(PointerTolerance.allCases, id: \.self) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
-                Text(state.pointerTolerance.note + " Used in Drive and Dry-run.").font(T.callout).foregroundStyle(P.ink2)
+                Text(state.pointerTolerance.note + " " + String(localized: "Used in Drive and Dry-run."))
+                    .font(T.callout).foregroundStyle(P.ink2)
             }
         }
     }
@@ -190,10 +223,10 @@ struct SettingsView: View {
     var statusDot: some View {
         let (text, color): (String, Color) = {
             switch state.status {
-            case .connected: return ("Connected", P.landed)
-            case .connecting: return ("Connecting", P.hold)
-            case .unreachable: return ("Not reachable", P.cutaway)
-            case .off: return ("Not connected", P.ink3)
+            case .connected: return (String(localized: "Connected"), P.landed)
+            case .connecting: return (String(localized: "Connecting"), P.hold)
+            case .unreachable: return (String(localized: "Not reachable"), P.cutaway)
+            case .off: return (String(localized: "Not connected"), P.ink3)
             }
         }()
         return HStack(spacing: 5) {
@@ -298,7 +331,7 @@ struct SettingsView: View {
         return apps
     }
 
-    func permissionRow(_ name: String, _ ok: Bool, button: String = "Open", action: @escaping () -> Void) -> some View {
+    func permissionRow(_ name: String, _ ok: Bool, button: String = String(localized: "Open"), action: @escaping () -> Void) -> some View {
         LabeledContent(name) {
             HStack {
                 Image(systemName: ok ? "checkmark.circle.fill" : "circle").foregroundStyle(ok ? P.landed : P.ink3)

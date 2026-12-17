@@ -67,18 +67,18 @@ struct ModeSegments: View {
 extension InputMode {
     var title: String {
         switch self {
-        case .dryRun: return "Dry-run"
-        case .background: return "Background"
-        case .drive: return "Drive"
-        case .guide: return "Guide"
+        case .dryRun: return String(localized: "Dry-run")
+        case .background: return String(localized: "Background")
+        case .drive: return String(localized: "Drive")
+        case .guide: return String(localized: "Guide")
         }
     }
     var note: String {
         switch self {
-        case .dryRun: return "Shows what it would do. Nothing is clicked."
-        case .background: return "Acts in your apps while you keep working. Your pointer stays put."
-        case .drive: return "Uses your real mouse and keyboard. Move to take over."
-        case .guide: return "Explains, points and draws. You do the clicking; it never acts."
+        case .dryRun: return String(localized: "Shows what it would do. Nothing is clicked.")
+        case .background: return String(localized: "Acts in your apps while you keep working. Your pointer stays put.")
+        case .drive: return String(localized: "Uses your real mouse and keyboard. Move to take over.")
+        case .guide: return String(localized: "Explains, points and draws. You do the clicking; it never acts.")
         }
     }
 }
@@ -112,8 +112,12 @@ struct StepGlyph: View {
 }
 
 struct SectionHeader: View {
-    let text: String
-    var trailing: AnyView? = nil
+    let text: LocalizedStringKey
+    let trailing: AnyView?
+    init(text: LocalizedStringKey, trailing: AnyView? = nil) {
+        self.text = text
+        self.trailing = trailing
+    }
     var body: some View {
         HStack {
             Text(text).font(T.caption).foregroundStyle(P.ink3)
@@ -180,8 +184,8 @@ struct CanopySwitch: ToggleStyle {
 }
 
 struct FormHeader: View {
-    let text: String
-    init(_ text: String) { self.text = text }
+    let text: LocalizedStringKey
+    init(_ text: LocalizedStringKey) { self.text = text }
     var body: some View { Text(text).font(T.caption).foregroundStyle(P.ink3) }
 }
 

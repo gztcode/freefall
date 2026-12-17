@@ -1,0 +1,7 @@
+/* Freefall — Simplified Chinese (zh-Hans) Info.plist strings. */
+
+"CFBundleDisplayName" = "Freefall";
+"NSMicrophoneUsageDescription" = "Freefall 会在你按住说话键时聆听，让你可以用语音提出请求。";
+"NSScreenCaptureUsageDescription" = "Freefall 会查看你的屏幕，以了解你询问的内容并检查自己的工作。";
+"NSAppleEventsUsageDescription" = "Freefall 会在你要求时使用 Apple Events 控制 Mac 上的应用。";
+"NSAccessibilityUsageDescription" = "Freefall 使用辅助功能替你按下按钮、在应用中输入文字，并在你一碰鼠标或键盘时立即停止。";

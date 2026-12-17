@@ -65,6 +65,11 @@ make_app() {
   if [ -n "$icon" ]; then
     cp "$icon" "$app/Contents/Resources/$(basename "$icon")"
   fi
+  # Localizations live next to the sources (Resources/*.lproj), not in the
+  # SwiftPM target: copy them into the hand-assembled bundle.
+  for lproj in Resources/*.lproj; do
+    [ -d "$lproj" ] && cp -R "$lproj" "$app/Contents/Resources/"
+  done
   printf 'APPL????' > "$app/Contents/PkgInfo"
   if [ -n "$SIGN_ID" ]; then
     sign --force --options runtime "$TIMESTAMP" --entitlements "$ents" --sign "$SIGN_ID" "$app"
