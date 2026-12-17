@@ -637,3 +637,36 @@
 "A short pointer move stops a task." = "指针短距离移动会停止任务。";
 "For gamepad, head and other assistive pointers: drift is ignored, a deliberate move still stops a task." = "适用于游戏手柄、头部控制和其他辅助指针：忽略漂移，有意的移动仍会停止任务。";
 "The download stopped. Try again." = "下载已停止。请重试。";
+
+/* MARK: - Agent cards / onboarding artwork */
+
+"Your ChatGPT plan through the Codex CLI. No API key." = "通过 Codex CLI 使用你的 ChatGPT 方案。无需 API 密钥。";
+"Anthropic lets only its own apps use a Claude plan. Add an Anthropic API key instead." = "Anthropic 只允许自家应用使用 Claude 方案。请改用 Anthropic API 密钥。";
+"Freefall cannot use Antigravity yet. A Gemini API key works today." = "Freefall 暂时无法使用 Antigravity。目前可使用 Gemini API 密钥。";
+"Use ChatGPT" = "使用 ChatGPT";
+"Add Anthropic key" = "添加 Anthropic 密钥";
+"Add Gemini key" = "添加 Gemini 密钥";
+"Your screen" = "你的屏幕";
+"Only %@" = "仅 %@";
+"This Mac only" = "仅这台 Mac";
+"Hear" = "聆听";
+
+"On" = "开启";
+"Off" = "关闭";
+
+"Or try “%@” on your screen" = "或者在你的屏幕上试试“%@”";
+"Results for Jev: Jev Lindqvist" = "Jev 的结果：Jev Lindqvist";
+"Practice: Directory" = "练习：Directory";
+"Search people" = "搜索联系人";
+"Available once Freefall runs as an app from its bundle." = "只有在 Freefall 以应用包形式运行时才可用。";
+
+"%.1f s" = "%.1f 秒";
+"%.0f s" = "%.0f 秒";
+"%.0f min" = "%.0f 分钟";
+"%.0f h" = "%.0f 小时";
+", %.1f s of it waiting for you" = "，其中 %.1f 秒在等待你";
+"%lld m" = "%lld分";
+"%lld h" = "%lld小时";
+"Instant: “scroll down”" = "即时：“scroll down”";
+"Instant commands need no model: %@" = "即时命令无需模型：%@";
+"%.2f s" = "%.2f秒";

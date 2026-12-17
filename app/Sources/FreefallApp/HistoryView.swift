@@ -123,7 +123,7 @@ struct HistoryView: View {
         let mode = InputMode(rawValue: t.mode)?.title ?? t.mode.capitalized
         let actions = String(format: String(localized: "%lld actions"), t.steps.count)
         var s = "\(day) \(t.started.formatted(date: .omitted, time: .shortened)) · \(mode) · \(actions)"
-            + " · " + String(format: "%.1f s", t.duration)
+            + " · " + String(format: String(localized: "%.1f s"), t.duration)
         if waited > 0 { s += String(format: String(localized: ", %.1f s of it waiting for you"), waited / 1000) }
         return s
     }
@@ -186,7 +186,7 @@ struct HistoryView: View {
             }
             .help(zip(Self.clockNames, values).map { "\($0) \(Int($1)) ms" }.joined(separator: "  "))
             Spacer()
-            Text(String(format: "%.2f s", s.totalMs / 1000)).font(T.monoStrong.monospacedDigit()).foregroundStyle(P.ink)
+            Text(String(format: String(localized: "%.2f s"), s.totalMs / 1000)).font(T.monoStrong.monospacedDigit()).foregroundStyle(P.ink)
                 .fixedSize().frame(width: 58, alignment: .trailing)
         }
         .padding(.vertical, 9)

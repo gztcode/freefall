@@ -190,8 +190,8 @@ struct FormHeader: View {
 }
 
 func formatDuration(_ s: Double) -> String {
-    if s < 10 { return String(format: "%.1f s", s) }
-    if s < 60 { return String(format: "%.0f s", s) }
-    if s < 3600 { return String(format: "%.0f min", s / 60) }
-    return String(format: "%.0f h", s / 3600)
+    if s < 10 { return String(format: String(localized: "%.1f s"), s) }
+    if s < 60 { return String(format: String(localized: "%.0f s"), s) }
+    if s < 3600 { return String(format: String(localized: "%.0f min"), s / 60) }
+    return String(format: String(localized: "%.0f h"), s / 3600)
 }
