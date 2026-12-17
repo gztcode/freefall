@@ -57,7 +57,7 @@ open app/build/Freefall.app
 
 ### 配置
 
-- **应用内设置**：模型、语音、隐私都在设置窗口里，中文界面随系统语言切换。密钥保存在登录钥匙串（service `ai.freefall.app`），不会写进任何文件或日志。
+- **应用内设置**：模型、语音、隐私都在设置窗口里。“设置 > 通用 > 语言 > 界面”可以选“跟随系统 / English / 简体中文”，切换后点旁边的**重启 Freefall** 生效。密钥保存在登录钥匙串（service `ai.freefall.app`），不会写进任何文件或日志。
 - **配置文件（可选）**：`~/.config/freefall/config.toml`，用来设默认模型、`data_dir`、语音语言等。当前目录下的 `freefall.toml` 也会被读取，但出于安全考虑不能改服务商、语音、密钥来源与安全设置。命令行标志和 `FREEFALL_*` 环境变量优先于文件。
 - **运行数据**：默认在 `~/.freefall/`，每次操作的时间线在 `runs/`，单应用说明在 `app-notes.json`。
 - **自检**：`freefall doctor` 用简单的话说明权限、密钥和缺失项；`freefall doctor --ping` 会用真实请求测试服务商连通性，可能产生费用。只测一个模型时用 `freefall doctor --ping --ping-spec gemini:YOUR_MODEL_ID`；一次 ping 在 20 个 token 内没有返回文本，则无法判断模型是否可访问，会显示为检查失败。
