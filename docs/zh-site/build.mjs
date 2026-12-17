@@ -3,7 +3,7 @@
 // fork: README.zh-CN.md rendered to one styled page, with relative file links
 // rewritten to the repository, so the site needs no copy of the sources.
 //
-//   npm install --no-save --no-package-lock markdown-it@14.1.0
+//   npm ci --prefix docs/zh-site
 //   node docs/zh-site/build.mjs          # writes _site/index.html
 //
 // FREEFALL_SITE_OUT overrides the output folder (tests, local previews).

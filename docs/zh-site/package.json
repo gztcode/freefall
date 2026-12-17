@@ -1,0 +1,12 @@
+{
+  "name": "freefall-zh-site",
+  "private": true,
+  "type": "module",
+  "description": "Renders README.zh-CN.md into the page GitHub Pages serves for this fork.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "markdown-it": "14.1.0"
+  }
+}
