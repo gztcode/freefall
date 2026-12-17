@@ -163,6 +163,25 @@ def test_missing_key_errors_without_network(monkeypatch):
         collect(p)
 
 
+def test_magpie_is_the_local_gateway_with_its_own_key(monkeypatch):
+    """Magpie answers on 127.0.0.1:3425 with its name as the key; the key is
+    never handed to a base URL that is not this Mac."""
+    monkeypatch.delenv("MAGPIE_API_KEY", raising=False)
+    monkeypatch.delenv("FREEFALL_MAGPIE_BASE_URL", raising=False)
+    cfg = Config()
+    assert cfg.base_url("magpie") == "http://127.0.0.1:3425/v1"
+    assert cfg.api_key("magpie") == "magpie"
+    p = get_provider("magpie:group/free", cfg)
+    assert p.name == "magpie:group/free"
+    assert p.base_url == "http://127.0.0.1:3425/v1"
+    assert p.headers()["authorization"] == "Bearer magpie"
+    monkeypatch.setenv("MAGPIE_API_KEY", "chosen")
+    assert Config().api_key("magpie") == "chosen"
+    monkeypatch.delenv("MAGPIE_API_KEY")
+    monkeypatch.setenv("FREEFALL_MAGPIE_BASE_URL", "https://gateway.example/v1")
+    assert Config().api_key("magpie") is None  # the conventional key stays on this Mac
+
+
 def test_registry_and_config(monkeypatch, tmp_path):
     assert split_spec("openrouter:a/b:free") == ("openrouter", "a/b:free")
     with pytest.raises(ValueError):

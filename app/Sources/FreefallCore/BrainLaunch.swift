@@ -51,6 +51,11 @@ public enum BrainLaunch {
                  defaultModel: "gemini-3.1-flash-lite", keyHint: "aistudio.google.com/apikey"),
         Provider(name: "DeepSeek", vendor: "deepseek", keyAccount: "DEEPSEEK_API_KEY",
                  defaultModel: "deepseek-flash", keyHint: "platform.deepseek.com/api_keys"),
+        // The model gateway on this Mac: it answers on loopback with its own
+        // name as the key, so there is nothing to paste here (the brain sends
+        // that key only to a loopback base URL; src/freefall/config.py).
+        Provider(name: "Magpie", vendor: "magpie", keyAccount: nil,
+                 defaultModel: "group/free", keyHint: "Runs at 127.0.0.1:3425 with its own key, no setup"),
         Provider(name: "Local", vendor: "ollama", keyAccount: nil,
                  defaultModel: "qwen2.5vl:7b", keyHint: "Runs on this Mac with Ollama, no key needed"),
         Provider(name: ChatGPTPlan.providerName, vendor: "chatgpt", keyAccount: nil,

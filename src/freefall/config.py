@@ -36,6 +36,9 @@ DEFAULT_KEY_ENVS: dict[str, list[str]] = {
     "dashscope": ["DASHSCOPE_API_KEY"],
     # Bearer key of a dexter-server started with DEXTER_SERVER_KEY (optional).
     "dexter": ["FREEFALL_DEXTER_KEY"],
+    # Magpie, the local model gateway: its key is its own name unless
+    # MAGPIE_API_KEY says otherwise (DEFAULT_LOCAL_KEYS below).
+    "magpie": ["MAGPIE_API_KEY"],
 }
 
 DEFAULT_BASE_URLS: dict[str, str] = {
@@ -49,10 +52,19 @@ DEFAULT_BASE_URLS: dict[str, str] = {
     "lmstudio": "http://localhost:1234/v1",
     "vllm": "http://localhost:8000/v1",
     "openai-compatible": "http://localhost:8000/v1",
+    # Magpie, a model gateway on this Mac that speaks the OpenAI API and groups
+    # models behind one name (group/free, auto/glm-5.3 ...). Loopback by
+    # default; FREEFALL_MAGPIE_BASE_URL or [base_urls] can point elsewhere.
+    "magpie": "http://127.0.0.1:3425/v1",
     # Local Whisper server for speech-to-text (README: Voice that stays on your Mac). Loopback only:
     # audio/stt.py refuses any other host.
     "whisper-local": "http://127.0.0.1:8178/v1",
 }
+
+# Keys a server on this Mac accepts by convention, when no MAGPIE_API_KEY is
+# set. Only ever sent to a loopback base URL, so pointing the vendor at a
+# gateway elsewhere never hands this out.
+DEFAULT_LOCAL_KEYS: dict[str, str] = {"magpie": "magpie"}
 
 FREEFALL_ENVS = {
     "FREEFALL_POINTER": "pointer",
@@ -302,7 +314,19 @@ class Config:
             value = os.environ.get(name)
             if value:
                 return value
-        return None
+        return self.default_local_key(vendor)
+
+    def default_local_key(self, vendor: str) -> str | None:
+        """The conventional key of a server on this Mac (magpie), for a
+        loopback base URL only: a gateway the user points elsewhere gets the
+        key they set, or none."""
+        key = DEFAULT_LOCAL_KEYS.get(vendor)
+        if not key:
+            return None
+        try:
+            return key if _is_loopback(urlsplit(self.base_url_unchecked(vendor)).hostname) else None
+        except ValueError:
+            return None
 
     def api_key_source(self, vendor: str) -> str | None:
         """Name of the env var that supplies the key (never the value)."""

@@ -15,6 +15,9 @@ public enum Disclosure {
         case "gemini", "gemini-live", "gemini-computer-use": return "Google"
         case "deepseek": return "DeepSeek"
         case "dashscope", "qwen", "qwen-omni": return "Alibaba Cloud"
+        // The gateway on this Mac: it routes each request to the model behind
+        // it, so the screens and text it receives are named, not called local.
+        case "magpie": return "Magpie"
         default: return nil
         }
     }

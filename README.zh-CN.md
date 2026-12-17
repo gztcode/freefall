@@ -123,7 +123,7 @@ flowchart LR
 
 - **原生 macOS 应用。** 一个菜单栏应用，支持按住说话（按住说话快捷键，默认 ⌃Space）、在屏幕上显示即将操作位置的伴随小助手，以及四种输入模式：试运行、后台（在你的指针保持不动的情况下于另一个应用内操作）、驾驶和引导（讲解、指向并绘图，从不直接操作）。见 [macOS 应用](#the-macos-app)。
 - **语音播报回复，默认关闭。** 答案会显示在屏幕上。开启“朗读回复”（设置 > 语音）后，每条回复在到达时都会朗读：在这台 Mac 上完成，无需密钥、无需网络。OpenAI 语音是可选项。说话快捷键（默认 ⌃Space）或 Esc 可立即停止。
-- **任意模型。** 一个 `vendor:model` 字符串即可选择规划模型：OpenAI、Anthropic、Gemini、OpenRouter、Ollama、LM Studio、vLLM 或任何兼容 OpenAI 的服务器。也可以使用你的 ChatGPT 方案，无需 API 密钥，通过你已登录的 Codex CLI 完成。没有厂商 SDK；每个适配器都是一个轻量 HTTP 客户端。
+- **任意模型。** 一个 `vendor:model` 字符串即可选择规划模型：OpenAI、Anthropic、Gemini、OpenRouter、Magpie（本机 `127.0.0.1:3425`，默认密钥 `magpie`，模型名自己填，例如 `group/free`）、Ollama、LM Studio、vLLM 或任何兼容 OpenAI 的服务器。也可以使用你的 ChatGPT 方案，无需 API 密钥，通过你已登录的 Codex CLI 完成。没有厂商 SDK；每个适配器都是一个轻量 HTTP 客户端。
 - **连续屏幕。** 基于 ScreenCaptureKit 的捕获，只发送发生变化的画面，并做缩放和时间戳。支持 Retina 和多显示器。可用 `--exclude-app <bundle id>` 将任意应用从捕获中隐藏。
 - **语音输入。** 实时麦克风或 WAV 文件。你说话时就会检查部分转写，请求一完整智能体就开始工作。
 - **语音留在这台 Mac 上。** `--stt whisper-local`（设置 > 语音 >“语音保留在这台 Mac”）在本机 127.0.0.1 的 Whisper 服务器上把语音转成文字；其他主机、重定向和代理都会被拒绝。见[语音留在这台 Mac 上](#voice-that-stays-on-your-mac)。
@@ -363,6 +363,7 @@ Cursor（`.cursor/mcp.json`）：
 | `gemini-computer-use:<model>` | Gemini Computer Use，把动作转换为命令 |
 | `openrouter:<model id>` | OpenRouter 上的任意模型，例如 `openrouter:anthropic/claude-haiku-5.5` |
 | `deepseek:<model>` | DeepSeek Chat Completions，关闭思考的流式，例如 `deepseek:deepseek-flash`（`deepseek-v4-pro` 无法读取图像） |
+| `magpie:<model>` | 本机的 Magpie 网关（默认 `http://127.0.0.1:3425/v1`，默认密钥 `magpie`），例如 `magpie:group/free`；`FREEFALL_MAGPIE_BASE_URL` 或 `[base_urls]` 可改地址，`MAGPIE_API_KEY` 可改密钥 |
 | `ollama:<model>`, `lmstudio:<model>`, `vllm:<model>`, `openai-compatible:<model>` | 本地或自托管服务器 |
 | `chatgpt:` 或 `chatgpt:<model>` | 你的 ChatGPT 方案，无需 API 密钥：运行你已安装并登录的 Codex CLI（`codex login`），并锁定（无 shell、应用、网络搜索或 MCP 服务器，只读、临时）到只返回命令行的单一工具。应用内：设置 > 模型 > 使用我的 ChatGPT 方案 |
 
